@@ -4,3 +4,4 @@ __pycache__/
 OUTPUT/
 REPORT/
 PyWhatKit_DB.txt
+node_modules/
