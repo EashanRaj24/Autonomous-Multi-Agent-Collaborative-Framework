@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+OUTPUT/
+REPORT/
+PyWhatKit_DB.txt

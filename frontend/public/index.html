@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="dot"></div>
+        <div>
+          <div class="brand-title">Agent Studio</div>
+          <div class="brand-subtitle">AutoGen + Gemini cockpit</div>
+        </div>
+      </div>
+      <div class="status">
+        <div class="status-dot" id="status-dot"></div>
+        <span id="status-text">Disconnected</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel glass">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Create agents</p>
+            <h1>Spin up a squad</h1>
+            <p class="muted">Give us a topic. We will ask the Creator to mint up to four personalities and show their intents.</p>
+          </div>
+          <button id="create-btn" class="primary">Create agents</button>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>Topic / domain</span>
+            <input id="topic-input" type="text" placeholder="e.g. Sustainable finance, Health AI, Robotics UX" />
+          </label>
+          <label class="field">
+            <span>Backend base URL</span>
+            <input id="api-input" type="text" placeholder="http://localhost:8000" />
+          </label>
+        </div>
+        <div id="agent-grid" class="agent-grid empty-state">
+          <div class="empty">
+            <p class="muted">No agents yet. Create a squad to see personalities and thinking traces.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel glass">
+        <div class="tabs">
+          <button class="tab active" data-tab="playground">Playground</button>
+          <button class="tab" data-tab="agent">Agent mode</button>
+        </div>
+
+        <div id="playground" class="tab-panel active">
+          <div class="section-header small-gap">
+            <div>
+              <p class="eyebrow">Collaborative</p>
+              <h2>All agents debate & synthesize</h2>
+            </div>
+            <button id="playground-run" class="primary ghost">Run</button>
+          </div>
+          <textarea id="playground-input" rows="3" placeholder="Ask anything. We'll show each agent's reply and the synthesized answer."></textarea>
+          <div id="playground-stream" class="stream"></div>
+          <div class="send-actions">
+            <p class="hint">Send the latest synthesis to yourself</p>
+            <div class="send-row">
+              <input id="wa-playground-phone" type="text" placeholder="WhatsApp phone (+123...)" />
+              <button id="wa-playground-send" class="primary">Send WhatsApp</button>
+              <button id="tg-playground-send" class="primary ghost">Send Telegram</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="agent" class="tab-panel">
+          <div class="section-header small-gap">
+            <div>
+              <p class="eyebrow">One-on-one</p>
+              <h2>Chat with an agent</h2>
+            </div>
+            <select id="agent-select" class="select"></select>
+          </div>
+          <div id="chat-log" class="chat-log"></div>
+          <div class="chat-input">
+            <input id="chat-message" type="text" placeholder="Send a message" />
+            <button id="chat-send" class="primary">Send</button>
+          </div>
+          <div class="send-actions">
+            <p class="hint">Send the last agent reply</p>
+            <div class="send-row">
+              <input id="wa-agent-phone" type="text" placeholder="WhatsApp phone (+123...)" />
+              <button id="wa-agent-send" class="primary">Send WhatsApp</button>
+              <button id="tg-agent-send" class="primary ghost">Send Telegram</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

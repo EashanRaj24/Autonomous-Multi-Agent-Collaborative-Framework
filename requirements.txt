@@ -1,0 +1,12 @@
+autogen-core
+autogen-agentchat
+autogen-ext
+google-generativeai
+asyncio
+python-dotenv
+pywhatkit
+flask
+pyTelegramBotAPI
+fastapi
+uvicorn
+websockets
